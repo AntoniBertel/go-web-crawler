@@ -1,0 +1,23 @@
+start_url: https://communityfibre.co.uk
+# use robots.txt to filter URLs out
+respect_robots_txt: true
+# begin crawling from sitemap.xml
+read_sitemap_files: true
+
+# depth meaning number of path segments (trailing slashes ignored) i.e /products/ -> 1, /products/2/ -> 2, /products/2/3/ -> 3
+max_url_depth: 3
+max_pages_to_crawl: 2000
+
+# how many concurrent requests to make
+# 2kb [stack] => many goroutines to m of my local OS trheads
+# system threads => 
+# rate limiting from the service itself [100/second 1000/second]
+# total budget for total concurrent threads threads * 2
+### network throughput
+### how many pages per second we process => increase while we're getting better results
+max_urls_fetching_concurrency: 20
+# pause after each request
+pause_between_fetching_requests: 50ms
+
+max_http_client_timeout: 3s
+max_http_client_retries: 1

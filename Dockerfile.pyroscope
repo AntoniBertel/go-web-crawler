@@ -1,0 +1,14 @@
+# Dockerfile for Pyroscope OSS Server
+FROM grafana/pyroscope:latest
+
+# Expose the default Pyroscope port
+EXPOSE 4040
+
+# Create a volume for data persistence
+VOLUME ["/data"]
+
+# Set default configuration
+ENV PYROSCOPE_STORAGE_PATH=/data
+
+# Run Pyroscope server
+CMD ["server"]
